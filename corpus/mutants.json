@@ -1,0 +1,30 @@
+{
+  "license": "CC0-1.0",
+  "method": "24 hand-authored business-logic mutations. IDs are deterministic branches in testwitness.py; no source parser or arbitrary user code is loaded.",
+  "mutants": [
+    {"id":"M01","function":"shipping_fee","category":"boundary","change":"subtotal < 50 to <= 50"},
+    {"id":"M02","function":"shipping_fee","category":"branch inversion","change":"free and paid branches swapped"},
+    {"id":"M03","function":"shipping_fee","category":"rounding/value","change":"fee 6.00 to 5.99"},
+    {"id":"M04","function":"discount","category":"validation","change":"accept any nonempty coupon"},
+    {"id":"M05","function":"discount","category":"arithmetic","change":"10% to 9%"},
+    {"id":"M06","function":"discount","category":"rounding","change":"round to one decimal"},
+    {"id":"M07","function":"quantity_allowed","category":"boundary","change":"lower bound 1 to 0"},
+    {"id":"M08","function":"quantity_allowed","category":"off-by-one","change":"upper bound inclusive to exclusive"},
+    {"id":"M09","function":"quantity_allowed","category":"validation","change":"remove integer type check"},
+    {"id":"M10","function":"tax","category":"rounding","change":"round to one decimal"},
+    {"id":"M11","function":"tax","category":"arithmetic","change":"multiply to add"},
+    {"id":"M12","function":"checkout_total","category":"arithmetic","change":"subtract tax"},
+    {"id":"M13","function":"checkout_total","category":"off-by-one","change":"add one currency unit"},
+    {"id":"M14","function":"parse_coupon","category":"validation","change":"stop trimming whitespace"},
+    {"id":"M15","function":"parse_coupon","category":"validation","change":"accept unsupported VIP coupon"},
+    {"id":"M16","function":"refund_amount","category":"boundary","change":"reject exact full refund"},
+    {"id":"M17","function":"refund_amount","category":"rounding","change":"round to one decimal"},
+    {"id":"M18","function":"delivery_window","category":"off-by-one","change":"maximum 30 to 31"},
+    {"id":"M19","function":"delivery_window","category":"boundary","change":"minimum 1 to 0"},
+    {"id":"M20","function":"eligible_for_free_shipping","category":"boundary","change":">= 50 to > 50"},
+    {"id":"M21","function":"eligible_for_free_shipping","category":"boundary","change":"threshold 50 to 49.99"},
+    {"id":"M22","function":"parse_coupon","category":"validation","change":"stop case normalization"},
+    {"id":"M23","function":"refund_amount","category":"rounding","change":"remove currency rounding"},
+    {"id":"M24","function":"quantity_allowed","category":"off-by-one","change":"allow stock plus one"}
+  ]
+}

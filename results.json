@@ -1,0 +1,471 @@
+{
+  "baseline": {
+    "suite_a": {
+      "status": "passed",
+      "seconds": 0.0722,
+      "detail": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.000s\n\nOK\n"
+    },
+    "suite_b": {
+      "status": "passed",
+      "seconds": 0.0478,
+      "detail": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.000s\n\nOK\n"
+    }
+  },
+  "suite_hashes": {
+    "suite_a": "8cb5f34fa72b7b61f5718e6133f77ed8de1dfc13ab2ac2a6798672ca19591449",
+    "suite_b": "c774766538055efdc2b120086fc4c577bbd85ba140695c88723819041962d83c"
+  },
+  "summary": {
+    "suite_a": {
+      "tests": 10,
+      "killed": 13,
+      "eligible": 20,
+      "not_executed": 4,
+      "score": 65.0
+    },
+    "suite_b": {
+      "tests": 10,
+      "killed": 8,
+      "eligible": 20,
+      "not_executed": 4,
+      "score": 40.0
+    }
+  },
+  "mutants": [
+    {
+      "id": "M01",
+      "function": "shipping_fee",
+      "category": "boundary",
+      "change": "subtotal < 50 to <= 50"
+    },
+    {
+      "id": "M02",
+      "function": "shipping_fee",
+      "category": "branch inversion",
+      "change": "free and paid branches swapped"
+    },
+    {
+      "id": "M03",
+      "function": "shipping_fee",
+      "category": "rounding/value",
+      "change": "fee 6.00 to 5.99"
+    },
+    {
+      "id": "M04",
+      "function": "discount",
+      "category": "validation",
+      "change": "accept any nonempty coupon"
+    },
+    {
+      "id": "M05",
+      "function": "discount",
+      "category": "arithmetic",
+      "change": "10% to 9%"
+    },
+    {
+      "id": "M06",
+      "function": "discount",
+      "category": "rounding",
+      "change": "round to one decimal"
+    },
+    {
+      "id": "M07",
+      "function": "quantity_allowed",
+      "category": "boundary",
+      "change": "lower bound 1 to 0"
+    },
+    {
+      "id": "M08",
+      "function": "quantity_allowed",
+      "category": "off-by-one",
+      "change": "upper bound inclusive to exclusive"
+    },
+    {
+      "id": "M09",
+      "function": "quantity_allowed",
+      "category": "validation",
+      "change": "remove integer type check"
+    },
+    {
+      "id": "M10",
+      "function": "tax",
+      "category": "rounding",
+      "change": "round to one decimal"
+    },
+    {
+      "id": "M11",
+      "function": "tax",
+      "category": "arithmetic",
+      "change": "multiply to add"
+    },
+    {
+      "id": "M12",
+      "function": "checkout_total",
+      "category": "arithmetic",
+      "change": "subtract tax"
+    },
+    {
+      "id": "M13",
+      "function": "checkout_total",
+      "category": "off-by-one",
+      "change": "add one currency unit"
+    },
+    {
+      "id": "M14",
+      "function": "parse_coupon",
+      "category": "validation",
+      "change": "stop trimming whitespace"
+    },
+    {
+      "id": "M15",
+      "function": "parse_coupon",
+      "category": "validation",
+      "change": "accept unsupported VIP coupon"
+    },
+    {
+      "id": "M16",
+      "function": "refund_amount",
+      "category": "boundary",
+      "change": "reject exact full refund"
+    },
+    {
+      "id": "M17",
+      "function": "refund_amount",
+      "category": "rounding",
+      "change": "round to one decimal"
+    },
+    {
+      "id": "M18",
+      "function": "delivery_window",
+      "category": "off-by-one",
+      "change": "maximum 30 to 31"
+    },
+    {
+      "id": "M19",
+      "function": "delivery_window",
+      "category": "boundary",
+      "change": "minimum 1 to 0"
+    },
+    {
+      "id": "M20",
+      "function": "eligible_for_free_shipping",
+      "category": "boundary",
+      "change": ">= 50 to > 50"
+    },
+    {
+      "id": "M21",
+      "function": "eligible_for_free_shipping",
+      "category": "boundary",
+      "change": "threshold 50 to 49.99"
+    },
+    {
+      "id": "M22",
+      "function": "parse_coupon",
+      "category": "validation",
+      "change": "stop case normalization"
+    },
+    {
+      "id": "M23",
+      "function": "refund_amount",
+      "category": "rounding",
+      "change": "remove currency rounding"
+    },
+    {
+      "id": "M24",
+      "function": "quantity_allowed",
+      "category": "off-by-one",
+      "change": "allow stock plus one"
+    }
+  ],
+  "results": {
+    "M01": {
+      "suite_a": {
+        "status": "killed",
+        "seconds": 0.047,
+        "detail": "ing_boundary)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/testwitness/suites/suite_a.py\", line 5, in test_shipping_boundary\n    def test_shipping_boundary(self): self.assertEqual(b.shipping_fee(50),0)\n                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 6.0 != 0\n\n----------------------------------------------------------------------\nRan 10 tests in 0.000s\n\nFAILED (failures=1)\n"
+      },
+      "suite_b": {
+        "status": "passed",
+        "seconds": 0.0456,
+        "detail": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.000s\n\nOK\n"
+      }
+    },
+    "M02": {
+      "suite_a": {
+        "status": "killed",
+        "seconds": 0.0473,
+        "detail": "_shipping_under)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/testwitness/suites/suite_a.py\", line 4, in test_shipping_under\n    def test_shipping_under(self): self.assertEqual(b.shipping_fee(49.99),6)\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 0.0 != 6\n\n----------------------------------------------------------------------\nRan 10 tests in 0.001s\n\nFAILED (failures=2)\n"
+      },
+      "suite_b": {
+        "status": "killed",
+        "seconds": 0.0465,
+        "detail": ".SuiteB.test_shipping_zero)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/testwitness/suites/suite_b.py\", line 4, in test_shipping_zero\n    def test_shipping_zero(self): self.assertEqual(b.shipping_fee(0),6)\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 0.0 != 6\n\n----------------------------------------------------------------------\nRan 10 tests in 0.000s\n\nFAILED (failures=2)\n"
+      }
+    },
+    "M03": {
+      "suite_a": {
+        "status": "killed",
+        "seconds": 0.0467,
+        "detail": "shipping_under)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/testwitness/suites/suite_a.py\", line 4, in test_shipping_under\n    def test_shipping_under(self): self.assertEqual(b.shipping_fee(49.99),6)\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 5.99 != 6\n\n----------------------------------------------------------------------\nRan 10 tests in 0.000s\n\nFAILED (failures=1)\n"
+      },
+      "suite_b": {
+        "status": "killed",
+        "seconds": 0.0505,
+        "detail": "SuiteB.test_shipping_zero)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/testwitness/suites/suite_b.py\", line 4, in test_shipping_zero\n    def test_shipping_zero(self): self.assertEqual(b.shipping_fee(0),6)\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 5.99 != 6\n\n----------------------------------------------------------------------\nRan 10 tests in 0.000s\n\nFAILED (failures=1)\n"
+      }
+    },
+    "M04": {
+      "suite_a": {
+        "status": "killed",
+        "seconds": 0.0488,
+        "detail": "nknown)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/testwitness/suites/suite_a.py\", line 7, in test_discount_unknown\n    def test_discount_unknown(self): self.assertEqual(b.discount(100,'NOPE'),0)\n                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 10.0 != 0\n\n----------------------------------------------------------------------\nRan 10 tests in 0.000s\n\nFAILED (failures=1)\n"
+      },
+      "suite_b": {
+        "status": "killed",
+        "seconds": 0.049,
+        "detail": "--------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/testwitness/suites/suite_b.py\", line 7, in test_discount_case_sensitive\n    def test_discount_case_sensitive(self): self.assertEqual(b.discount(80,'save10'),0)\n                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 8.0 != 0\n\n----------------------------------------------------------------------\nRan 10 tests in 0.000s\n\nFAILED (failures=1)\n"
+      }
+    },
+    "M05": {
+      "suite_a": {
+        "status": "killed",
+        "seconds": 0.0467,
+        "detail": "_valid)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/testwitness/suites/suite_a.py\", line 6, in test_discount_valid\n    def test_discount_valid(self): self.assertEqual(b.discount(100,'SAVE10'),10)\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 9.0 != 10\n\n----------------------------------------------------------------------\nRan 10 tests in 0.000s\n\nFAILED (failures=1)\n"
+      },
+      "suite_b": {
+        "status": "killed",
+        "seconds": 0.0473,
+        "detail": "-----------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/testwitness/suites/suite_b.py\", line 6, in test_discount_decimal\n    def test_discount_decimal(self): self.assertEqual(b.discount(19.95,'SAVE10'),2.0)\n                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 1.8 != 2.0\n\n----------------------------------------------------------------------\nRan 10 tests in 0.001s\n\nFAILED (failures=1)\n"
+      }
+    },
+    "M06": {
+      "suite_a": {
+        "status": "passed",
+        "seconds": 0.0455,
+        "detail": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.000s\n\nOK\n"
+      },
+      "suite_b": {
+        "status": "passed",
+        "seconds": 0.0472,
+        "detail": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.000s\n\nOK\n"
+      }
+    },
+    "M07": {
+      "suite_a": {
+        "status": "passed",
+        "seconds": 0.0478,
+        "detail": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.000s\n\nOK\n"
+      },
+      "suite_b": {
+        "status": "killed",
+        "seconds": 0.0491,
+        "detail": "tity_zero)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/testwitness/suites/suite_b.py\", line 9, in test_quantity_zero\n    def test_quantity_zero(self): self.assertFalse(b.quantity_allowed(0,4))\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 10 tests in 0.000s\n\nFAILED (failures=1)\n"
+      }
+    },
+    "M08": {
+      "suite_a": {
+        "status": "killed",
+        "seconds": 0.0616,
+        "detail": "-----------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/testwitness/suites/suite_a.py\", line 9, in test_quantity_stock_edge\n    def test_quantity_stock_edge(self): self.assertTrue(b.quantity_allowed(4,4))\n                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 10 tests in 0.000s\n\nFAILED (failures=1)\n"
+      },
+      "suite_b": {
+        "status": "passed",
+        "seconds": 0.0487,
+        "detail": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.000s\n\nOK\n"
+      }
+    },
+    "M09": {
+      "suite_a": {
+        "status": "passed",
+        "seconds": 0.0452,
+        "detail": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.000s\n\nOK\n"
+      },
+      "suite_b": {
+        "status": "passed",
+        "seconds": 0.0446,
+        "detail": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.000s\n\nOK\n"
+      }
+    },
+    "M10": {
+      "suite_a": {
+        "status": "killed",
+        "seconds": 0.0508,
+        "detail": "rounding)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/testwitness/suites/suite_a.py\", line 10, in test_tax_cent_rounding\n    def test_tax_cent_rounding(self): self.assertEqual(b.tax(10.05,.1),1.01)\n                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 1.0 != 1.01\n\n----------------------------------------------------------------------\nRan 10 tests in 0.001s\n\nFAILED (failures=1)\n"
+      },
+      "suite_b": {
+        "status": "passed",
+        "seconds": 0.0494,
+        "detail": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.000s\n\nOK\n"
+      }
+    },
+    "M11": {
+      "suite_a": {
+        "status": "killed",
+        "seconds": 0.0462,
+        "detail": "unding)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/testwitness/suites/suite_a.py\", line 10, in test_tax_cent_rounding\n    def test_tax_cent_rounding(self): self.assertEqual(b.tax(10.05,.1),1.01)\n                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 10.15 != 1.01\n\n----------------------------------------------------------------------\nRan 10 tests in 0.000s\n\nFAILED (failures=1)\n"
+      },
+      "suite_b": {
+        "status": "killed",
+        "seconds": 0.0449,
+        "detail": "e_b.SuiteB.test_tax_zero_rate)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/testwitness/suites/suite_b.py\", line 10, in test_tax_zero_rate\n    def test_tax_zero_rate(self): self.assertEqual(b.tax(42.75,0),0)\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 42.75 != 0\n\n----------------------------------------------------------------------\nRan 10 tests in 0.001s\n\nFAILED (failures=1)\n"
+      }
+    },
+    "M12": {
+      "suite_a": {
+        "status": "killed",
+        "seconds": 0.046,
+        "detail": "SuiteA.test_total)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/testwitness/suites/suite_a.py\", line 11, in test_total\n    def test_total(self): self.assertEqual(b.checkout_total(20,2,6,1.6),25.6)\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 22.4 != 25.6\n\n----------------------------------------------------------------------\nRan 10 tests in 0.000s\n\nFAILED (failures=1)\n"
+      },
+      "suite_b": {
+        "status": "not_executed",
+        "seconds": 0.0,
+        "detail": "suite has no call site for this function"
+      }
+    },
+    "M13": {
+      "suite_a": {
+        "status": "killed",
+        "seconds": 0.048,
+        "detail": "SuiteA.test_total)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/testwitness/suites/suite_a.py\", line 11, in test_total\n    def test_total(self): self.assertEqual(b.checkout_total(20,2,6,1.6),25.6)\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 26.6 != 25.6\n\n----------------------------------------------------------------------\nRan 10 tests in 0.000s\n\nFAILED (failures=1)\n"
+      },
+      "suite_b": {
+        "status": "not_executed",
+        "seconds": 0.0,
+        "detail": "suite has no call site for this function"
+      }
+    },
+    "M14": {
+      "suite_a": {
+        "status": "killed",
+        "seconds": 0.0665,
+        "detail": "------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/testwitness/suites/suite_a.py\", line 12, in test_coupon_normalize\n    def test_coupon_normalize(self): self.assertEqual(b.parse_coupon(' save10 '),'SAVE10')\n                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: None != 'SAVE10'\n\n----------------------------------------------------------------------\nRan 10 tests in 0.000s\n\nFAILED (failures=1)\n"
+      },
+      "suite_b": {
+        "status": "passed",
+        "seconds": 0.0487,
+        "detail": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.000s\n\nOK\n"
+      }
+    },
+    "M15": {
+      "suite_a": {
+        "status": "passed",
+        "seconds": 0.0482,
+        "detail": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.000s\n\nOK\n"
+      },
+      "suite_b": {
+        "status": "passed",
+        "seconds": 0.0475,
+        "detail": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.000s\n\nOK\n"
+      }
+    },
+    "M16": {
+      "suite_a": {
+        "status": "killed",
+        "seconds": 0.0489,
+        "detail": "f): self.assertEqual(b.refund_amount(20,20),0)\n                                                 ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/testwitness/testwitness.py\", line 76, in refund_amount\n    if used < 0 or used >= paid: raise ValueError('used outside paid amount')\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: used outside paid amount\n\n----------------------------------------------------------------------\nRan 10 tests in 0.001s\n\nFAILED (errors=1)\n"
+      },
+      "suite_b": {
+        "status": "passed",
+        "seconds": 0.0517,
+        "detail": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.000s\n\nOK\n"
+      }
+    },
+    "M17": {
+      "suite_a": {
+        "status": "passed",
+        "seconds": 0.069,
+        "detail": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.000s\n\nOK\n"
+      },
+      "suite_b": {
+        "status": "passed",
+        "seconds": 0.0553,
+        "detail": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.000s\n\nOK\n"
+      }
+    },
+    "M18": {
+      "suite_a": {
+        "status": "not_executed",
+        "seconds": 0.0,
+        "detail": "suite has no call site for this function"
+      },
+      "suite_b": {
+        "status": "killed",
+        "seconds": 0.0656,
+        "detail": "ry_bounds (suites.suite_b.SuiteB.test_delivery_bounds)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/testwitness/suites/suite_b.py\", line 16, in test_delivery_bounds\n    with self.assertRaises(ValueError): b.delivery_window(31)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 10 tests in 0.001s\n\nFAILED (failures=1)\n"
+      }
+    },
+    "M19": {
+      "suite_a": {
+        "status": "not_executed",
+        "seconds": 0.0,
+        "detail": "suite has no call site for this function"
+      },
+      "suite_b": {
+        "status": "passed",
+        "seconds": 0.0534,
+        "detail": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.000s\n\nOK\n"
+      }
+    },
+    "M20": {
+      "suite_a": {
+        "status": "not_executed",
+        "seconds": 0.0,
+        "detail": "suite has no call site for this function"
+      },
+      "suite_b": {
+        "status": "not_executed",
+        "seconds": 0.0,
+        "detail": "suite has no call site for this function"
+      }
+    },
+    "M21": {
+      "suite_a": {
+        "status": "not_executed",
+        "seconds": 0.0,
+        "detail": "suite has no call site for this function"
+      },
+      "suite_b": {
+        "status": "not_executed",
+        "seconds": 0.0,
+        "detail": "suite has no call site for this function"
+      }
+    },
+    "M22": {
+      "suite_a": {
+        "status": "killed",
+        "seconds": 0.0524,
+        "detail": "------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/testwitness/suites/suite_a.py\", line 12, in test_coupon_normalize\n    def test_coupon_normalize(self): self.assertEqual(b.parse_coupon(' save10 '),'SAVE10')\n                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: None != 'SAVE10'\n\n----------------------------------------------------------------------\nRan 10 tests in 0.000s\n\nFAILED (failures=1)\n"
+      },
+      "suite_b": {
+        "status": "passed",
+        "seconds": 0.0506,
+        "detail": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.000s\n\nOK\n"
+      }
+    },
+    "M23": {
+      "suite_a": {
+        "status": "passed",
+        "seconds": 0.0714,
+        "detail": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.000s\n\nOK\n"
+      },
+      "suite_b": {
+        "status": "passed",
+        "seconds": 0.0463,
+        "detail": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.000s\n\nOK\n"
+      }
+    },
+    "M24": {
+      "suite_a": {
+        "status": "passed",
+        "seconds": 0.0507,
+        "detail": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.000s\n\nOK\n"
+      },
+      "suite_b": {
+        "status": "killed",
+        "seconds": 0.0456,
+        "detail": "---------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/testwitness/suites/suite_b.py\", line 8, in test_quantity_too_many\n    def test_quantity_too_many(self): self.assertFalse(b.quantity_allowed(5,4))\n                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 10 tests in 0.000s\n\nFAILED (failures=1)\n"
+      }
+    }
+  },
+  "note": "Bundled deterministic fixture; scores describe only this curated corpus."
+}
